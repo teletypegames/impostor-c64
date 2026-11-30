@@ -153,13 +153,13 @@ def build_figure(sprites, parts, scale=1):
     return cv, ox, oy
 
 
-DRAWN, DRAWN_PROBLEMS = gfx.load_figures(os.path.join(ASSETS, 'figures.txt'))
-PATCHES = gfx.load_patches(os.path.join(ASSETS, 'scene_patches.txt'))
+DRAWN, DRAWN_PROBLEMS = gfx.load_figures(os.path.join(ROOT, 'assets_src', 'figures'))
+PATCHES = gfx.load_patches(os.path.join(ROOT, 'assets_src', 'patches'))
 assert not DRAWN_PROBLEMS, DRAWN_PROBLEMS
 
 
 def emit_mc_figure(asm, name, cv):
-    """A multicolor figure, drawn for the C64 (tools/assets/figures.txt): w, h,
+    """A multicolor figure, drawn for the C64 (assets_src/figures/*.aseprite): w, h,
     then per cell 0 (empty) or 1, 8 bytes (%00 = see-through), (c1 << 4) | c2, c3."""
     rows = DRAWN[name]
     w, h = len(rows[0]) // 4, len(rows) // 8

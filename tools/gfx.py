@@ -5,7 +5,9 @@ RLE full-screen images of the original game, and turns them into C64
 hires cells: 8x8 pixels, two colors each (ink = 1 bits, paper = 0 bits).
 """
 import itertools
+import os
 import re
+import zlib
 
 C64_RGB = [
     (0x00, 0x00, 0x00), (0xff, 0xff, 0xff), (0x81, 0x33, 0x38), (0x75, 0xce, 0xc8),
@@ -420,26 +422,60 @@ def mc_cells(img, transparent=False):
 
 # ------------------------------------------------------------ the drawn figures
 
-FIG_LETTERS = {'.': NONE, 'K': 0, 'W': 1, 'R': 2, 'C': 3, 'P': 4, 'G': 5, 'B': 6, 'Y': 7,
-               'O': 8, 'N': 9, 'L': 10, 'D': 11, 'M': 12, 'E': 13, 'U': 14, 'S': 15}
+def read_aseprite(path):
+    """An indexed .aseprite file (as WarpEngine Paint, Aseprite or LibreSprite
+    saves it) -> rows of palette indexes, frame 1 with the visible layers
+    flattened (reference layers left out); the transparent index reads as 0."""
+    data = open(path, 'rb').read()
+    u16 = lambda at: int.from_bytes(data[at:at + 2], 'little')
+    s16 = lambda at: int.from_bytes(data[at:at + 2], 'little', signed=True)
+    u32 = lambda at: int.from_bytes(data[at:at + 4], 'little')
+    assert u16(4) == 0xA5E0 and u16(12) == 8, '%s: not an indexed .aseprite' % path
+    w, h, clear = u16(8), u16(10), data[28]
+    img = [[0] * w for _ in range(h)]
+    layers, at = [], 128
+    frame_end = at + u32(at)
+    chunks, at = u32(at + 12) or u16(at + 6), at + 16
+    cels = []
+    for _ in range(chunks):
+        size, kind = u32(at), u16(at + 4)
+        body = at + 6
+        if kind == 0x2004:
+            flags, ltype = u16(body), u16(body + 2)
+            layers.append(ltype == 0 and flags & 1 and not flags & 64)
+        elif kind == 0x2005:
+            cels.append((u16(body), s16(body + 2), s16(body + 4), u16(body + 7), body + 16, at + size))
+        at += size
+    assert at <= frame_end
+    for layer, x0, y0, ctype, start, stop in sorted(cels):
+        if not layers[layer]:
+            continue
+        assert ctype in (0, 2), '%s: linked or tilemap cel in frame 1' % path
+        cw, ch = u16(start), u16(start + 2)
+        px = data[start + 4:stop] if ctype == 0 else zlib.decompress(data[start + 4:stop])
+        for y in range(ch):
+            for x in range(cw):
+                v = px[y * cw + x]
+                if v != clear and 0 <= y0 + y < h and 0 <= x0 + x < w:
+                    img[y0 + y][x0 + x] = v
+    return img
 
 
-def load_figures(path):
-    """figures.txt -> {name: rows of C64 colors (NONE = see-through)}; checks the
-    three-color limit of every 4x8 block."""
-    figs, name, problems = {}, None, []
-    for line in open(path):
-        line = line.rstrip('\n')
-        if line.startswith('#') or not line.strip():
-            continue
-        if line.startswith('== '):
-            name = line[3:].strip()
-            figs[name] = []
-            continue
-        figs[name].append([FIG_LETTERS[ch] for ch in line])
+def c64_rows(path):
+    """An .aseprite on the C64 palette (index = C64 color + 1, 0 = see-through)
+    -> rows of C64 colors, NONE where see-through."""
+    return [[NONE if v == 0 else v - 1 for v in row] for row in read_aseprite(path)]
+
+
+def load_figures(folder):
+    """assets_src/figures/<name>.aseprite -> {name: rows of C64 colors (NONE =
+    see-through)}; checks the three-color limit of every 4x8 block."""
+    figs, problems = {}, []
+    for file in sorted(os.listdir(folder)):
+        if file.endswith('.aseprite'):
+            figs[file[:-len('.aseprite')]] = c64_rows(os.path.join(folder, file))
     for name, rows in figs.items():
         w = len(rows[0])
-        assert all(len(r) == w for r in rows), name
         assert w % 4 == 0 and len(rows) % 8 == 0, name
         for by in range(len(rows) // 8):
             for bx in range(w // 4):
@@ -449,19 +485,14 @@ def load_figures(path):
     return figs, problems
 
 
-def load_patches(path):
-    """scene_patches.txt -> {scene: [(x, y, rows of C64 colors or NONE)]}"""
-    out, cur = {}, None
-    for line in open(path):
-        line = line.rstrip('\n')
-        if line.startswith('#') or not line.strip():
-            continue
-        if line.startswith('== '):
-            name, x, y = line[3:].split()
-            cur = []
-            out.setdefault(name, []).append((int(x), int(y), cur))
-            continue
-        cur.append([FIG_LETTERS[ch] for ch in line])
+def load_patches(folder):
+    """assets_src/patches/<nn>-<scene>-<x>-<y>.aseprite, applied in <nn> order
+    -> {scene: [(x, y, rows of C64 colors or NONE)]}"""
+    out = {}
+    for file in sorted(os.listdir(folder)):
+        if file.endswith('.aseprite'):
+            _, name, x, y = file[:-len('.aseprite')].split('-')
+            out.setdefault(name, []).append((int(x), int(y), c64_rows(os.path.join(folder, file))))
     return out
 
 

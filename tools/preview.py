@@ -87,7 +87,7 @@ def scene_cells(cv, name):
     return gfx.mc_cells(gfx.apply_patches(gfx.to_c64(gfx.half_scene(cv), pal), bd.PATCHES.get(name, [])))
 
 
-DRAWN, PROBLEMS = gfx.load_figures(os.path.join(bd.ASSETS, 'figures.txt'))
+DRAWN, PROBLEMS = gfx.load_figures(os.path.join(bd.ROOT, 'assets_src', 'figures'))
 
 
 def figure_cells(fcv):
