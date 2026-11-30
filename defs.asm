@@ -147,7 +147,7 @@ DC_TALKTRUTH = 10
 DC_FOOD      = 11
 MAXDEC       = 6
 
-; ---- background scenes (gen_gfx.asm scn_*) ----
+; ---- background scenes (graphics.asm, gfx/scn_*) ----
 BG_BEDROOM = 0
 BG_STREET  = 1
 BG_OFFICE  = 2

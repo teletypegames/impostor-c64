@@ -27,8 +27,8 @@
 ;                   to be continued
 ;   sound.asm     - single-voice SFX driver
 ;   music.asm     - three-voice music player (the original's tracks)
-;   gen_gfx.asm   - generated: scenes, figures, art, arrows
-;   gen_text.asm  - generated: discussions, the long texts
+;   graphics.asm  - the pictures and figures (gfx/: Paint exports)
+;   gen_text.asm  - generated: discussions, the long texts, art
 ;
 ; Build: acme -f cbm -o impostor-c64.prg main.asm
 ; -----------------------------------------------------------
@@ -165,7 +165,7 @@ cg_none:
 !src "script.asm"
 }
 !src "gen_text.asm"
-!src "gen_gfx.asm"
+!src "graphics.asm"
 
 !if * > PROG_END {
     !error "the program runs into the sprites at $ca00"

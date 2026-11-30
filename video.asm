@@ -652,7 +652,7 @@ bc_next:
     rts
 
 ; ============================================================
-; block art (gen_gfx.asm art_*): one byte per cell, its four
+; block art (gen_text.asm art_*): one byte per cell, its four
 ; quadrants in bits 3-0 (top left, top right, bottom left,
 ; bottom right)
 ; ptr = art, X = column, Y = row, A = color
@@ -933,7 +933,7 @@ scnlo: !byte <scn_bedroom, <scn_street, <scn_office, <scn_mman, <scn_dayswitch, 
 scnhi: !byte >scn_bedroom, >scn_street, >scn_office, >scn_mman, >scn_dayswitch, >scn_ddrbg
 
 ; ============================================================
-; figures (gen_gfx.asm fig_*): A = figure, X = column inside
+; figures (gfx/fig_*): A = figure, X = column inside
 ; the scene, Y = row, fig_flags = FF_FLIP / FF_ECHO
 ;
 ; a figure is w x h cells, row by row; a cell is
@@ -1081,7 +1081,7 @@ fd_done:
     rts
 
 ; ============================================================
-; multicolor figures (gen_gfx.asm fig_*): A = figure, fd_col /
+; multicolor figures (gfx/fig_*): A = figure, fd_col /
 ; fd_row = its cell in the scene, fig_flags = FF_FLIP / FF_ECHO
 ;
 ; a cell is 0 (empty) or 1, 8 bytes of 4 two-bit pixels (%00 =

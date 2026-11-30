@@ -55,17 +55,15 @@ start at any ascension, the end screen).
   are hires: a raster interrupt switches the mode row by row (the scene
   rows 0-16, the question box of a discussion hires again, at the
   toilet only the circle's rows multicolor). The TIC-80's 240x136 scene
-  sits in the top 30x17 cells, two of its pixels to one multicolor
-  pixel: of two different ones black wins (the outlines and lines stay
-  whole), else the color covering more of the cell (calm surfaces), and
-  a dither stays a dither. The office's navy floor is a blue / dark grey
-  dither. A few props are drawn by hand over the conversion
-  (`assets_src/patches/*.aseprite`): the TTG whiteboard, the plant, the
-  laptops, papers and mug of the office, the bookshelf and desk of the
-  bedroom, the pizza stand's sign. The mysterious man, the day card and
-  the work screen are hires pictures.
+  sits in the top 30x17 cells, drawn for the C64 at half the width
+  (`assets_src/scn_bedroom|street|office.aseprite`, first converted from
+  the original, then finished by hand: the TTG whiteboard, the plant,
+  the laptops, papers and mug of the office, the bookshelf and desk of
+  the bedroom, the pizza stand's sign). The office's navy floor is a
+  blue / dark grey dither. The mysterious man, the day card and the work
+  screen are hires pictures (`scn_mman`, `scn_dayswitch`, `scn_ddrbg`).
 - **Figures:** every person is drawn by hand for the C64, after the
-  original (`assets_src/figures/*.aseprite`): multicolor pixels with a closed
+  original (`assets_src/fig_*.aseprite`): multicolor pixels with a closed
   black outline, at most three colors a cell. They are laid over the
   scene pixel by pixel at run time; every cell then takes the three
   colors that matter most (the figure's pixels count four times) besides
@@ -96,7 +94,7 @@ start at any ascension, the end screen).
 make deps       # macOS: brew install acme vice
 make build      # -> impostor-c64.prg
 make run        # build + launch in x64sc
-make data       # regenerate gen_gfx.asm, gen_text.asm, gen_music.asm (Python 3 + Pillow)
+make data       # regenerate gen_text.asm, gen_music.asm (Python 3)
 ```
 
 The generated sources are committed, so a build needs only ACME.
@@ -139,18 +137,21 @@ x64sc -default -autostartprgmode 1 -limitcycles 30000000 \
 - `sound.asm` / `music.asm` - SFX driver and music player
 - `gen_music.asm` - generated: the original's tracks
 - `script.asm` - scripted input for test builds
-- `gen_gfx.asm` / `gen_text.asm` - generated data
-- `tools/` - the converter (`build_data.py`, `gfx.py`, `ticmusic.py`; `preview.py`
-  renders a scene with its figures as the C64 shows it, beside the original), the
-  texts (`content.py`) and the original's TIC-80 assets (`tools/assets`)
-- `assets_src/figures/<name>.aseprite` - the drawn figures, and
-  `assets_src/patches/<nn>-<scene>-<x>-<y>.aseprite` - the props drawn over a
-  converted scene at x, y (multicolor pixels, the scene's own coordinates),
-  applied in `<nn>` order. Indexed files on the C64 palette (Pepto, 2:1 pixels,
-  index 0 see-through: in a patch it keeps the converted pixel), at most black
-  and three more colors a 4x8 cell. Edit them in the WarpEngine Toolbox's Paint
-  (or Aseprite/LibreSprite), then `make data` (not Paint's export: the
-  converter packs them)
+- `gen_text.asm` - generated: the texts and the block art
+- `graphics.asm` - the graphics: it pulls in `gfx/*.asm` and holds the
+  tables that place the figures (by hand) and the color distances
+- `assets_src/<label>.aseprite` - every picture, one file a label, indexed on
+  the C64 palette (Pepto): the scenes `scn_*` (packed pictures: multicolor
+  120x136 at 2:1 with black + 3 colors a 4x8 cell, or hires 240x136 with 2
+  colors an 8x8 cell), the figures `fig_*` (cell figures, index 0
+  see-through; `fig_bignorman` hires), the DDR arrows `arrow_cells` (charset)
+  and `arrow_sprites` (4 hires sprites) and the clock `clock_cells` (16 frames
+  of 2x2 cells, as a charset). Edit them in the WarpEngine Toolbox's Paint
+  (or Aseprite/LibreSprite); *WarpEngine: Export Sprite* / *Export All
+  Sprites* writes `gfx/<label>.asm`, which the build pulls in. Do not edit
+  `gfx/` by hand. `.warpengine/paint.json` holds the background (black)
+- `tools/` - the text and music generator (`build_data.py`, `content.py`,
+  `ticmusic.py`) and the original's cart (`tools/assets`, for its tracks)
 
 ## Memory
 

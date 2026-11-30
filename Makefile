@@ -7,7 +7,7 @@ PROJECT = impostor-c64
 ASM    = acme
 EMU    = x64sc
 SRC    = main.asm
-SRCS   = $(wildcard *.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
 TARGET ?= $(PROJECT).prg
 
 METADATA = metadata.json
@@ -34,9 +34,10 @@ build: $(TARGET)
 $(TARGET): $(SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
-# the generated sources (gen_gfx.asm, gen_text.asm, gen_music.asm) come from the
-# TIC-80 assets in tools/assets; they are committed, so a build
-# needs only ACME - rerun this after changing the tools
+# gen_text.asm (texts, block art) and gen_music.asm come from tools/content.py
+# and the original's tracks in tools/assets; they are committed, so a build
+# needs only ACME - rerun this after changing the tools. The graphics are
+# WarpEngine Paint exports (assets_src/*.aseprite -> gfx/*.asm)
 data:
 	python3 tools/build_data.py
 
