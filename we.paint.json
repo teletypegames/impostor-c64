@@ -1,0 +1,127 @@
+{
+  "colors": {
+    "c64": {
+      "default": {
+        "background": 0,
+        "d022": 0,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      }
+    }
+  },
+  "exports": {
+    "assets_src/arrow_cells.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/arrow_cells.asm"
+    },
+    "assets_src/arrow_sprites.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/arrow_sprites.asm"
+    },
+    "assets_src/clock_cells.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/clock_cells.asm"
+    },
+    "assets_src/fig_architect.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_architect.asm"
+    },
+    "assets_src/fig_bignorman.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_bignorman.asm"
+    },
+    "assets_src/fig_boy.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_boy.asm"
+    },
+    "assets_src/fig_buddy.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_buddy.asm"
+    },
+    "assets_src/fig_extrovert.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_extrovert.asm"
+    },
+    "assets_src/fig_girl.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_girl.asm"
+    },
+    "assets_src/fig_guard.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_guard.asm"
+    },
+    "assets_src/fig_guru.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_guru.asm"
+    },
+    "assets_src/fig_hr.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_hr.asm"
+    },
+    "assets_src/fig_introvert.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_introvert.asm"
+    },
+    "assets_src/fig_neo.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_neo.asm"
+    },
+    "assets_src/fig_norman.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_norman.asm"
+    },
+    "assets_src/fig_operator.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_operator.asm"
+    },
+    "assets_src/fig_oraculum.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_oraculum.asm"
+    },
+    "assets_src/fig_pm.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_pm.asm"
+    },
+    "assets_src/fig_sleeping.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_sleeping.asm"
+    },
+    "assets_src/fig_sumphore.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_sumphore.asm"
+    },
+    "assets_src/fig_trinity.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_trinity.asm"
+    },
+    "assets_src/fig_vendor.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/fig_vendor.asm"
+    },
+    "assets_src/scn_bedroom.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_bedroom.asm"
+    },
+    "assets_src/scn_dayswitch.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_dayswitch.asm"
+    },
+    "assets_src/scn_ddrbg.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_ddrbg.asm"
+    },
+    "assets_src/scn_mman.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_mman.asm"
+    },
+    "assets_src/scn_office.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_office.asm"
+    },
+    "assets_src/scn_street.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/scn_street.asm"
+    }
+  }
+}

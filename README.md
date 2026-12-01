@@ -149,7 +149,7 @@ x64sc -default -autostartprgmode 1 -limitcycles 30000000 \
   of 2x2 cells, as a charset). Edit them in the WarpEngine Toolbox's Paint
   (or Aseprite/LibreSprite); *WarpEngine: Export Sprite* / *Export All
   Sprites* writes `gfx/<label>.asm`, which the build pulls in. Do not edit
-  `gfx/` by hand. `.warpengine/paint.json` holds the background (black)
+  `gfx/` by hand. `we.paint.json` holds the background (black)
 - `tools/` - the text and music generator (`build_data.py`, `content.py`,
   `ticmusic.py`) and the original's cart (`tools/assets`, for its tracks)
 
