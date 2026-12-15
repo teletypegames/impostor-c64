@@ -7,5 +7,6 @@
   "repo": "https://git.teletypegames.org/games/impostor-c64",
   "license": "MIT",
   "category": "game",
+  "directory_name": "IMPOSTOR",
   "version": "1.2.0"
 }
